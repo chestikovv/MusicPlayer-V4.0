@@ -1,0 +1,26 @@
+/* Точка входа стилей. Порядок подключения = порядок каскада: менять его нельзя без проверки интерфейса. */
+@import url('base.css');
+@import url('layout/panels.css');
+@import url('components/tooltips.css');
+@import url('components/logo.css');
+@import url('layout/player.css');
+@import url('components/cover-glow.css');
+@import url('components/indicators.css');
+@import url('components/controls.css');
+@import url('components/lists.css');
+@import url('components/search.css');
+@import url('components/modals.css');
+@import url('components/settings.css');
+@import url('components/settings-glow.css');
+@import url('components/forms.css');
+@import url('components/sleep-timer.css');
+@import url('layout/orientation.css');
+@import url('responsive/desktop.css');
+@import url('components/common.css');
+@import url('components/track-edit.css');
+@import url('components/empty-state.css');
+@import url('responsive/touch.css');
+@import url('responsive/mobile.css');
+@import url('responsive/mobile-small.css');
+@import url('components/a11y.css');
+@import url('components/gif-editor.css');

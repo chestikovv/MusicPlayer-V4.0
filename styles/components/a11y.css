@@ -1,0 +1,12 @@
+/* styles/components/a11y.css — Контраст на акценте, повтор «1», фокус с клавиатуры */
+
+/* ===== v3.7: контраст на акценте, повтор «1», фокус с клавиатуры ===== */
+.item.active, .album-item.active { color: var(--on-accent, #fff); }
+#repeat-btn { position: relative; }
+#repeat-btn[data-mode="one"]::after {
+    content: "1"; position: absolute; right: 2px; top: 2px;
+    font-size: 10px; font-weight: bold; line-height: 1;
+}
+button:focus-visible, .modal-playlist-btn:focus-visible, .more-action-btn:focus-visible {
+    outline: 2px solid var(--accent, #fff) !important; outline-offset: 2px;
+}

@@ -1,0 +1,569 @@
+/* styles/responsive/mobile.css — Планшеты и телефоны (до 900 px) */
+
+/* ========== ПЛАНШЕТЫ И ТЕЛЕФОНЫ (≤ 900px) ========== */
+@media screen and (max-width: 900px) {
+    :root {
+        --nav-h: 60px;
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-top: env(safe-area-inset-top, 0px);
+        --bottom-offset: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+        --cover-size: min(72vw, 40dvh, 360px);
+        --drawer-w: min(90vw, 380px);
+        --mobile-surface: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), var(--panel-bg);
+    }
+
+    /* --- Каркас: плеер на весь экран, панели выезжают поверх --- */
+    /* Без собственного контекста наложения, чтобы панели (z-index 120) оказывались выше подложки (110) */
+    .app-container {
+        display: block;
+        position: static;
+        z-index: auto;
+    }
+
+    .player-center {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        padding: calc(12px + var(--safe-top)) 16px calc(var(--nav-h) + var(--safe-bottom) + 12px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-items: flex-start;
+        justify-content: center;
+        -webkit-overflow-scrolling: touch;
+        /* Свечение (z-index: -1) остаётся внутри экрана плеера и не уходит под фон страницы */
+        isolation: isolate;
+    }
+
+    /* margin:auto центрирует контент, а при нехватке высоты даёт прокрутку без обрезки сверху */
+    .player-center .player-ui,
+    .player-center.horizontal-layout .player-ui {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        max-width: 520px;
+        margin: auto;
+        padding: 0;
+    }
+
+    .player-center .cover-box,
+    .player-center.horizontal-layout .cover-box {
+        margin: 0 auto 16px;
+        border-radius: 24px;
+        box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+    }
+
+    .player-center .right-panel,
+    .player-center.horizontal-layout .right-panel {
+        width: 100%;
+        max-width: none;
+    }
+
+    #current-track-title,
+    .player-center.horizontal-layout #current-track-title {
+        font-size: 22px;
+        padding: 0 4px;
+    }
+
+    #current-playlist-name { font-size: 13px; }
+
+    .track-info { margin-bottom: 8px; }
+
+    .artist-name-chip {
+        font-size: 16px;
+        padding: 6px 8px;
+    }
+
+    .artist-name-separator { font-size: 13px; }
+
+    .ab-loop-indicator,
+    .sleep-timer-indicator {
+        margin-top: 6px;
+        padding: 4px 12px;
+    }
+
+    .timer-cancel {
+        min-width: 32px;
+        min-height: 32px;
+    }
+
+    .progress-bar-container {
+        gap: 10px;
+        margin: 8px 0 4px;
+        font-size: 12px;
+        flex-wrap: nowrap;
+        justify-content: initial;
+    }
+
+    .progress-bar-container span {
+        min-width: 36px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+    #progress-slider {
+        height: 32px;
+        margin: 0;
+    }
+
+    .ab-markers { margin: 2px 0; }
+
+    /* --- Кнопки управления: 7 штук в один ряд на любой ширине --- */
+    .playback-btns {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 2px;
+        margin: 6px 0 44px; /* снизу место под анимацию эквалайзера */
+    }
+
+    .playback-btns .btn-icon,
+    .playback-btns .btn-add-to-playlist,
+    .playback-btns .btn-menu {
+        width: clamp(34px, 10.5vw, 46px);
+        height: clamp(34px, 10.5vw, 46px);
+        padding: 0;
+        flex: 0 0 auto;
+    }
+
+    .playback-btns .btn-icon svg,
+    .playback-btns .btn-add-to-playlist svg,
+    .playback-btns .btn-menu svg {
+        width: 56%;
+        height: 56%;
+    }
+
+    .playback-btns > .btn-icon:nth-child(3) svg,
+    .playback-btns > .btn-icon:nth-child(5) svg {
+        width: 72%;
+        height: 72%;
+    }
+
+    .btn-play-pause {
+        width: clamp(56px, 17vw, 68px);
+        height: clamp(56px, 17vw, 68px);
+        margin: 0;
+        flex: 0 0 auto;
+    }
+
+    .btn-play-pause svg {
+        width: 46%;
+        height: 46%;
+    }
+
+    .dropdown-menu {
+        min-width: 210px;
+        margin-bottom: 12px;
+    }
+
+    .dropdown-item {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    /* На телефоне громкость регулируется кнопками устройства */
+    .volume-box { display: none; }
+
+    /* --- Выезжающие панели --- */
+    .sidebar,
+    .tracks-panel,
+    .sidebar.collapsed,
+    .tracks-panel.collapsed {
+        position: fixed;
+        top: 0;
+        bottom: calc(var(--nav-h) + var(--safe-bottom));
+        width: var(--drawer-w);
+        padding: calc(16px + var(--safe-top)) 12px 12px;
+        z-index: 120;
+        background: var(--mobile-surface);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), visibility 0s linear 0.3s;
+        will-change: transform;
+        visibility: hidden;
+    }
+
+    .sidebar,
+    .sidebar.collapsed {
+        left: 0;
+        right: auto;
+        transform: translateX(-102%);
+        border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .tracks-panel,
+    .tracks-panel.collapsed {
+        right: 0;
+        left: auto;
+        transform: translateX(102%);
+        border-left: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar.open,
+    .tracks-panel.open {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), visibility 0s;
+        box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .sidebar .sidebar-toggle,
+    .tracks-panel .sidebar-toggle {
+        display: none;
+    }
+
+    .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 110;
+        background: rgba(0,0,0,0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    body.drawer-open .player-center { overflow: hidden; }
+
+    .drawer-close-btn,
+    .drawer-btn {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .drawer-btn {
+        background: rgba(255,255,255,0.1);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .drawer-btn:active,
+    .drawer-close-btn:active { background: var(--accent); }
+
+    .sidebar-close {
+        position: absolute;
+        top: calc(12px + var(--safe-top));
+        right: 12px;
+        z-index: 2;
+    }
+
+    .tracks-header-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .tracks-header {
+        margin-bottom: 12px;
+        min-height: 40px;
+    }
+
+    .tracks-header p { font-size: 13px; }
+
+    /* Содержимое панелей */
+    .sidebar .logo {
+        justify-content: flex-start;
+        margin-bottom: 16px;
+        padding-right: 48px;
+    }
+
+    .sidebar .logo-img {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .sidebar .logo-text { align-items: flex-start; }
+    .sidebar .logo h1 { font-size: 20px; }
+    .sidebar .logo h3 { margin-top: 6px; font-size: 14px; }
+
+    .sidebar .section-header { margin-bottom: 8px; }
+
+    .sidebar #albums-list,
+    .sidebar #playlist-list {
+        flex: 1 1 0 !important;
+        max-height: none !important;
+        min-height: 0;
+        margin-bottom: 12px !important;
+    }
+
+    .scrollable {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .item,
+    .album-item {
+        min-height: 60px;
+        padding: 8px 6px 8px 8px;
+        gap: 10px;
+    }
+
+    .row-action svg { pointer-events: none; }
+
+    .row-action {
+        width: 36px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .row-action svg { width: 18px; height: 18px; }
+    .row-action-danger svg { width: 16px; height: 16px; }
+
+    .sidebar-footer {
+        padding-top: 12px;
+    }
+
+    /* Кнопки действий: ровная сетка 2×2, иконка над подписью */
+    .sidebar-footer-expanded {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .sidebar-playlist-btn { display: contents; }
+
+    .sidebar-footer .btn-outline,
+    .sidebar:not(.collapsed) .sidebar-footer .btn-outline {
+        width: auto;
+        min-width: 0;
+        height: 68px;
+        padding: 8px 6px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: var(--text);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar-footer .btn-add-files { order: 1; }
+    .sidebar-footer .btn-create { order: 2; }
+
+    /* Настройки — на всю ширину, чтобы сетка оставалась ровной */
+    .sidebar-footer .btn-settings,
+    .sidebar:not(.collapsed) .sidebar-footer .btn-settings {
+        order: 3;
+        grid-column: 1 / -1;
+        height: 52px;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .sidebar-footer .btn-outline:hover svg { color: var(--accent); }
+
+    .sidebar-footer .btn-outline:hover {
+        background: rgba(255,255,255,0.05);
+        border-color: rgba(255,255,255,0.1);
+        transform: none;
+    }
+
+    .sidebar-footer .btn-outline:active {
+        background: rgba(255,255,255,0.12);
+        border-color: var(--accent);
+    }
+
+    .sidebar-footer .btn-outline .btn-label {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sidebar-footer .btn-outline svg {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .search-box { margin-bottom: 12px; }
+
+    .search-box input {
+        font-size: 16px; /* меньше 16px — iOS приближает экран при фокусе */
+        padding: 12px 48px 12px 14px;
+    }
+
+    .search-clear-btn {
+        width: 32px;
+        height: 32px;
+        right: 8px;
+    }
+
+    /* --- Нижняя навигация --- */
+    .mobile-nav-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(var(--nav-h) + var(--safe-bottom));
+        padding: 0 8px var(--safe-bottom);
+        background: var(--mobile-surface);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255,255,255,0.08);
+        z-index: 130;
+        justify-content: space-around;
+    }
+
+    .mobile-nav-btn {
+        flex: 1;
+        min-width: 0;
+        background: none;
+        border: none;
+        color: var(--dim);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+    }
+
+    .mobile-nav-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+    }
+
+    .mobile-nav-btn.active { color: white; }
+
+    .mobile-nav-btn.active::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 32px;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* --- Модальные окна --- */
+    .modal-overlay { padding: 12px; }
+
+    .modal-content {
+        padding: 24px 18px 20px;
+        border-radius: 24px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overscroll-behavior: contain;
+    }
+
+    .modal-content h3 { font-size: 20px; }
+
+    .modal-close-btn {
+        width: 40px;
+        height: 40px;
+        top: 10px;
+        right: 10px;
+    }
+
+    #edit-input,
+    #edit-track-name,
+    #edit-track-album,
+    #playlist-edit-name,
+    .edit-track-artist,
+    .timer-option[type="number"] {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    .add-artist-btn {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+    }
+
+    .btn-main {
+        min-height: 48px;
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+
+    .modal-playlist-btn { padding: 16px; }
+
+    .timer-options { gap: 10px; }
+    .timer-option { min-height: 52px; }
+
+    .settings-modal-content { padding: 24px 16px 20px; }
+    .settings-header { margin-bottom: 20px; }
+    .settings-header h3 { font-size: 22px; }
+
+    .version-settings {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .check-update-btn { margin-left: 0; padding: 8px 14px; }
+
+    /* Цвета — по два в ряд, остальное на всю ширину */
+    .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .setting-card { padding: 14px; gap: 12px; }
+
+    .setting-label { font-size: 13px; }
+
+    .setting-card .color-controls,
+    .setting-card .bg-controls { gap: 8px; }
+
+    .setting-card input[type="color"],
+    .setting-card .bg-control-box {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        height: 48px;
+    }
+
+    .setting-card .color-reset-btn {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    /* На телефоне плеер всегда вертикальный — переключатель ориентации бессмыслен */
+    .orientation-card { display: none; }
+
+    .display-mode-card { grid-column: span 2; }
+
+    .glow-card { grid-column: span 2; }
+
+    .display-mode-select {
+        font-size: 16px;
+        padding: 14px 40px 14px 14px;
+    }
+
+    .more-actions-content { width: 100%; max-width: 360px; }
+}

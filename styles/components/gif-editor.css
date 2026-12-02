@@ -1,0 +1,14 @@
+/* styles/components/gif-editor.css — Редактор GIF-обложки */
+
+/* ===== v3.8: редактор GIF-обложки ===== */
+.gif-editor { max-width: 360px; width: calc(100vw - 32px); text-align: center; }
+.gif-stage {
+    width: min(72vw, 300px); aspect-ratio: 1; margin: 12px auto; border-radius: 12px;
+    background-color: #222; cursor: grab; touch-action: none; user-select: none;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.gif-stage:active { cursor: grabbing; }
+.gif-zoom { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; opacity: 0.85; }
+.gif-zoom input { flex: 1; max-width: 200px; }
+.gif-hint { font-size: 12px; opacity: 0.6; margin: 8px 0 14px; }
+.gif-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

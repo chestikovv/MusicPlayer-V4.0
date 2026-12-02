@@ -1,0 +1,62 @@
+/* styles/responsive/touch.css — Сенсорные устройства */
+
+/* ========== СЕНСОРНЫЕ УСТРОЙСТВА ========== */
+@media (hover: none), (max-width: 900px) {
+    .row-action.touch-only,
+    .cover-edit-btn.touch-only {
+        display: flex;
+    }
+
+    .row-action {
+        opacity: 0.6;
+    }
+
+    /* Подсказка «Сменить обложку» по наведению на тач-экране ломает тап по обложке */
+    .cover-overlay {
+        display: none;
+    }
+
+    .cover-edit-btn.touch-only {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        width: 44px;
+        height: 44px;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(6px);
+        z-index: 2;
+    }
+
+    /* Залипающий :hover на тач-экране */
+    .item:not(.active):hover,
+    .album-item:not(.active):hover {
+        background: rgba(255,255,255,0.03);
+        border-color: transparent;
+    }
+
+    .btn-icon:hover,
+    .btn-add-to-playlist:hover,
+    .btn-menu:hover {
+        background: none;
+        color: var(--dim);
+        transform: none;
+    }
+
+    .btn-icon.active:hover { color: var(--accent); background-color: #212121; }
+    .btn-menu.active:hover { color: var(--accent); }
+
+    .btn-play-pause:hover,
+    .setting-card:hover,
+    .orientation-btn:hover,
+    .timer-option:hover,
+    .more-action-btn:hover,
+    .sidebar-footer .btn-outline:hover {
+        transform: none;
+    }
+
+    .btn-icon:active,
+    .btn-add-to-playlist:active,
+    .btn-menu:active { transform: scale(0.9); background: rgba(255,255,255,0.1); }
+    .btn-play-pause:active { transform: scale(0.94); }
+    .item:active, .album-item:active { background: rgba(255,255,255,0.1); }
+}

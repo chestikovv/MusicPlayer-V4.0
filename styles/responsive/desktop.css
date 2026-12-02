@@ -1,0 +1,61 @@
+/* styles/responsive/desktop.css — Адаптивность десктопа (1400 / 1200 / 1000 px) */
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media screen and (max-width: 1400px) {
+    :root {
+        --sidebar-width: 300px;
+        --tracks-width: 300px;
+        --cover-size: 300px;
+    }
+
+    .player-center.horizontal-layout .player-ui {
+        gap: 40px;
+    }
+
+    .player-center.horizontal-layout .right-panel {
+        width: 400px;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    :root {
+        --sidebar-width: 280px;
+        --tracks-width: 280px;
+        --cover-size: 280px;
+        --sidebar-collapsed-width: 90px;
+        --tracks-collapsed-width: 90px;
+    }
+
+    .player-center.horizontal-layout .player-ui {
+        gap: 30px;
+    }
+
+    .player-center.horizontal-layout .right-panel {
+        width: 350px;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orientation-card,
+    .display-mode-card {
+        grid-column: span 1;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .player-center.horizontal-layout .player-ui {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .player-center.horizontal-layout .cover-box {
+        margin: 0 auto 20px;
+    }
+
+    .player-center.horizontal-layout .right-panel {
+        width: 100%;
+        max-width: 500px;
+    }
+}

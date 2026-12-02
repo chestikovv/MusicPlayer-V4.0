@@ -1,0 +1,181 @@
+/* styles/components/settings-glow.css — Настройки свечения: переключатель, цвет, интенсивность */
+
+/* Настройка свечения: переключатель и цвет */
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 48px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.25s ease, border-color 0.25s ease;
+    pointer-events: none;
+}
+
+.switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s ease;
+}
+
+.switch input:checked + .switch-track {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.switch input:checked + .switch-track::after {
+    transform: translateX(20px);
+}
+
+.switch input:focus-visible + .switch-track {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.glow-card .color-controls {
+    transition: opacity 0.25s ease;
+}
+
+.glow-card.is-off .color-controls,
+.glow-card.is-off .glow-intensity {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.glow-intensity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 0.25s ease;
+}
+
+.glow-intensity-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--dim);
+}
+
+.glow-intensity input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.orientation-card {
+    grid-column: span 2;
+}
+
+.orientation-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.orientation-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    color: var(--dim);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.orientation-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-3px);
+}
+
+.orientation-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.display-mode-card {
+    grid-column: span 2;
+}
+
+.display-mode-controls {
+    width: 100%;
+}
+
+.display-mode-select {
+    width: 100%;
+    padding: 14px;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='white'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+.display-mode-select:hover {
+    border-color: var(--accent);
+    background-color: #2a2a2a;
+}
+
+.display-mode-select:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
+}
+
+.display-mode-select option {
+    background: #222;
+    color: white;
+}
+
+.track-info-secondary {
+    font-size: 14px;
+    color: var(--dim);
+    margin-top: 4px;
+    min-height: 20px;
+    transition: all 0.2s ease;
+}

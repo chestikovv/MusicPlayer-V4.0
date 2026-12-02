@@ -1,0 +1,46 @@
+/* styles/components/cover-glow.css — Свечение за обложкой */
+
+/* ========== СВЕЧЕНИЕ ЗА ОБЛОЖКОЙ ========== */
+/* Холст в 2,5 раза больше обложки и центрирован по ней; z-index: -1 прячет его за обложку и весь интерфейс */
+.cover-glow {
+    position: absolute;
+    left: -75%;
+    top: -75%;
+    width: 250%;
+    height: 250%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.cover-glow.is-on {
+    opacity: 1;
+}
+
+.right-panel {
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+.track-info {
+    margin-bottom: 20px;
+    width: 100%;
+    position: relative;
+}
+
+#current-track-title {
+    font-size: 28px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 20px;
+}
+
+#current-playlist-name {
+    color: var(--dim);
+    margin: 0;
+    font-size: 14px;
+}

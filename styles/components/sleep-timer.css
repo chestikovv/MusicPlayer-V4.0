@@ -1,0 +1,129 @@
+/* styles/components/sleep-timer.css — Окно таймера сна */
+
+/* Таймер сна */
+.timer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.timer-option {
+    padding: 15px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    flex-direction: column;
+}
+
+.timer-option:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.sleep-timer-modal-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-main {
+    padding: 12px 15px;
+    background-color: var(--accent);
+    color: var(--text);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    margin-inline: auto;
+}
+
+.modal-playlist-btn {
+    padding: 15px;
+    background: #222;
+    border-radius: 15px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.modal-playlist-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateX(5px);
+}
+
+.update-list {
+    padding-left: 25px;
+    margin-bottom: 30px;
+}
+
+.update-list li {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.playlist-edit-cover {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: 3px solid rgba(255,255,255,0.1);
+    transition: all 0.2s ease;
+}
+
+.playlist-edit-cover:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+
+.playlist-edit-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-overlay-small {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+    font-weight: bold;
+    font-size: 12px;
+    color: white;
+}
+
+.playlist-edit-cover:hover .cover-overlay-small {
+    opacity: 1;
+}
+
+.playlist-cover-mini {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.sidebar.collapsed .playlist-cover-mini {
+    width: 70px;
+    height: 70px;
+    margin-right: 0;
+    border-radius: 15px;
+}

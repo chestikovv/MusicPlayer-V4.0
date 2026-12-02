@@ -1,0 +1,385 @@
+/* styles/layout/panels.css — Боковые панели, кнопки сворачивания, свёрнутые панели, футер левой панели */
+
+/* ========== БОКОВЫЕ ПАНЕЛИ ========== */
+.sidebar, .tracks-panel {
+    width: var(--sidebar-width);
+    padding: 30px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.3s ease, padding 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+}
+
+.sidebar {
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Все SVG иконки в левой панели - цвет акцента */
+.sidebar svg {
+    color: var(--accent);
+}
+
+/* Но при наведении на кнопки делаем белыми для интерактива */
+.sidebar button:hover svg {
+    color: white;
+}
+
+.tracks-panel {
+    border-left: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.tracks-panel.drag-over {
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 1px solid var(--accent);
+}
+
+/* ========== КНОПКИ СВОРАЧИВАНИЯ ========== */
+.sidebar-toggle {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    margin-inline: 12px;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.sidebar-toggle:hover {
+    transform: scale(1.15);
+    border-color: var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    background: var(--accent);
+}
+
+.sidebar-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
+    transition: transform 0.3s ease;
+}
+
+.sidebar .sidebar-toggle {
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tracks-panel .sidebar-toggle {
+    left: -12px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    right: -12px;
+}
+
+.sidebar.collapsed .sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+.tracks-panel.collapsed .sidebar-toggle {
+    left: -12px;
+}
+
+.tracks-panel.collapsed .sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* ========== ЛЕВАЯ ПАНЕЛЬ СВЕРНУТА ========== */
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+    padding: 30px 10px;
+}
+
+.sidebar.collapsed .logo {
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.sidebar.collapsed .logo-img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0;
+}
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .section-header {
+    display: none;
+}
+
+.sidebar.collapsed #albums-list {
+    flex: 0 0 40% !important;
+    max-height: 40% !important;
+    min-height: 40% !important;
+    margin-bottom: 20px;
+    padding: 5px !important;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed .album-item {
+    padding: 8px;
+    margin-bottom: 8px;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar.collapsed .album-item .album-cover {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    margin: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.sidebar.collapsed .album-item:hover .album-cover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.sidebar.collapsed .album-item.active .album-cover {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.sidebar.collapsed .album-item .album-info {
+    display: none;
+}
+
+.sidebar.collapsed .album-item::after {
+    content: attr(data-count);
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 12px;
+    min-width: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.sidebar.collapsed #playlist-list {
+    flex: 0 0 40% !important;
+    max-height: 40% !important;
+    min-height: 40% !important;
+    margin-bottom: 15px;
+    padding: 5px !important;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed .item {
+    padding: 8px;
+    margin-bottom: 8px;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    border-radius: 15px;
+}
+
+.sidebar.collapsed .playlist-cover-mini {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    margin: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    object-fit: cover;
+}
+
+.sidebar.collapsed .item:hover .playlist-cover-mini {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.sidebar.collapsed .item.active .playlist-cover-mini {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.sidebar.collapsed .item div {
+    display: none;
+}
+
+.sidebar.collapsed .item::after {
+    content: attr(data-count);
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 12px;
+    min-width: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+/* ========== ФУТЕР ЛЕВОЙ ПАНЕЛИ ========== */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+}
+
+.sidebar-footer-expanded {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-playlist-btn {
+    display: flex;
+    gap: 12px;
+}
+
+.sidebar-footer-collapsed {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-footer-expanded {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-footer-collapsed {
+    display: block;
+}
+
+.sidebar.collapsed .btn-more-actions {
+    width: 100%;
+    height: 55px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.sidebar.collapsed .btn-more-actions:hover {
+    background: var(--accent);
+    transform: scale(1.05);
+}
+
+.sidebar.collapsed .btn-more-actions svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.sidebar-footer .btn-outline {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    padding: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-footer .btn-outline:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.sidebar-footer .btn-outline svg {
+    width: 22px;
+    height: 22px;
+}
+
+.sidebar-footer .btn-outline:hover svg {
+    filter: brightness(1);
+}
+
+/* ========== ПРАВАЯ ПАНЕЛЬ СВЕРНУТА ========== */
+.tracks-panel.collapsed {
+    width: var(--tracks-collapsed-width);
+    padding: 30px 10px;
+}
+
+.tracks-panel.collapsed .section-header,
+.tracks-panel.collapsed .search-box {
+    display: none;
+}
+
+.tracks-panel.collapsed #songs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 5px !important;
+    margin-top: 10px;
+}
+
+.tracks-panel.collapsed .item {
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    transition: transform 0.2s ease;
+    border: 2px solid transparent;
+    border-radius: 18px;
+}
+
+.tracks-panel.collapsed .item:hover {
+    transform: scale(1.05);
+    background: transparent;
+}
+
+.tracks-panel.collapsed .item.active {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.03);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
+}
+
+.tracks-panel.collapsed .track-mini-cover {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    margin: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    border: 2px solid transparent;
+}
+
+.tracks-panel.collapsed .item.active .track-mini-cover {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 25px var(--accent);
+    transform: scale(1.02);
+}
+
+.tracks-panel.collapsed .item:hover .track-mini-cover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}

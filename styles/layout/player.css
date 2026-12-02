@@ -1,0 +1,59 @@
+/* styles/layout/player.css — Центральная часть: обложка и блок плеера */
+
+/* ========== ЦЕНТРАЛЬНАЯ ЧАСТЬ ========== */
+.player-center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.player-ui {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.cover-box {
+    position: relative;
+    width: var(--cover-size);
+    height: var(--cover-size);
+    border-radius: 30px;
+    /* overflow не скрываем, иначе обрежется свечение; скругление держат картинка и подсказка (border-radius: inherit) */
+    box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+    margin: 0 auto 25px;
+    background: #222;
+    transition: all 0.3s ease;
+}
+
+#main-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.cover-box:hover .cover-overlay {
+    opacity: 1;
+}

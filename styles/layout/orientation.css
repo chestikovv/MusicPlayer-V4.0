@@ -1,0 +1,61 @@
+/* styles/layout/orientation.css — Горизонтальная ориентация плеера */
+
+/* ========== ГОРИЗОНТАЛЬНАЯ ОРИЕНТАЦИЯ ========== */
+.player-center.horizontal-layout .player-ui {
+    flex-direction: row;
+    gap: 60px;
+    align-items: center;
+    justify-content: center;
+    max-width: none;
+}
+
+.player-center.horizontal-layout .cover-box {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.player-center.horizontal-layout .right-panel {
+    width: 500px;
+    flex-shrink: 0;
+}
+
+.player-center.horizontal-layout #current-track-title {
+    padding: 0;
+}
+
+.player-center.horizontal-layout .artist-name {
+    font-size: 16px;
+}
+
+.artist-names-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+}
+
+.artist-name-chip {
+    display: inline-block;
+    padding: 4px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 18px;
+    color: var(--dim)
+}
+
+.artist-name-chip:hover {
+    text-decoration: #6d6d6d;
+    color: white;
+    transform: scale(1.02);
+}
+
+.artist-name-chip:active {
+    transform: scale(0.98);
+}
+
+.artist-name-separator {
+    color: var(--dim);
+    font-size: 14px;
+}

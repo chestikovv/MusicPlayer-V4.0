@@ -1,0 +1,186 @@
+/* styles/components/controls.css — Кнопки управления, ползунки, выпадающее меню */
+
+/* ========== КНОПКИ УПРАВЛЕНИЯ ========== */
+.playback-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin: 10px 0;
+    position: relative;
+}
+
+.btn-play-pause {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px var(--accent);
+    transition: all 0.3s;
+    margin: 0 5px;
+}
+
+.btn-play-pause:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px var(--accent);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.btn-icon:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.1);
+}
+
+.btn-icon.active {
+    color: var(--accent);
+    background-color: #212121;
+}
+
+.btn-add-to-playlist {
+    background: none;
+    border: none;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-add-to-playlist:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.1);
+}
+
+.btn-add-to-playlist svg {
+    width: 24px;
+    height: 24px;
+}
+
+.btn-menu {
+    background: none;
+    border: none;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.btn-menu:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.1);
+}
+
+.btn-menu.active {
+    color: var(--accent);
+}
+
+.btn-menu svg {
+    width: 24px;
+    height: 24px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 8px;
+    min-width: 180px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: none;
+    margin-bottom: 10px;
+}
+
+.dropdown-menu.show {
+    display: block;
+    animation: dropdownAppear 0.2s ease;
+}
+
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.dropdown-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.dropdown-item.active {
+    color: var(--accent);
+    background: rgba(255,255,255,0.02);
+}
+
+.dropdown-item svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.8;
+}
+
+.volume-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 32px;
+    width: 100%;
+}
+
+#volume-slider {
+    width: 150px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 5px;
+}

@@ -1,0 +1,80 @@
+/* styles/components/common.css — Общие элементы десктопа, элементы только для сенсорных экранов */
+
+/* ========== ОБЩИЕ ЭЛЕМЕНТЫ (десктоп) ========== */
+.row-action {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    opacity: 0.4;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    transition: opacity 0.2s;
+}
+
+.row-action:hover {
+    opacity: 1;
+    background: rgba(255,255,255,0.1);
+}
+
+.row-action-danger:hover {
+    color: #ff6b6b;
+    background: rgba(255,77,77,0.15);
+}
+
+/* В подсвеченной (активной) строке фон — акцентный цвет, и белая полупрозрачная иконка на нём
+   пропадала. Даём кнопкам тёмную подложку и полную непрозрачность: видны на любом акценте. */
+.item.active .row-action {
+    opacity: 1;
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+}
+
+.item.active .row-action:hover {
+    background: rgba(0,0,0,0.55);
+}
+
+.item.active .row-action-danger:hover {
+    color: #fff;
+    background: #ff4d4d;
+}
+
+/* Элементы, видимые только на сенсорных экранах / узких окнах */
+.touch-only,
+.mobile-nav-bar,
+.drawer-backdrop,
+.drawer-close-btn,
+.tracks-header-actions,
+.cover-edit-btn {
+    display: none;
+}
+
+.tracks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.drawer-btn,
+.drawer-close-btn,
+.cover-edit-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* Подписи кнопок левой панели показываются только в мобильной версии */
+.btn-label { display: none; }

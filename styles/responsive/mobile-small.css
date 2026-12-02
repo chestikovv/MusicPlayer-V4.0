@@ -1,0 +1,85 @@
+/* styles/responsive/mobile-small.css — Маленькие телефоны, низкие экраны, телефон в горизонтальном положении */
+
+/* ========== МАЛЕНЬКИЕ ТЕЛЕФОНЫ ========== */
+@media screen and (max-width: 360px) {
+    :root { --drawer-w: 88vw; }
+
+    .track-cover-edit { gap: 12px; }
+    .track-cover-preview { width: 84px; height: 84px; }
+    #current-track-title { font-size: 19px; }
+    .artist-name-chip { font-size: 15px; }
+}
+
+/* ========== НИЗКИЕ ЭКРАНЫ (старые/маленькие телефоны в портрете) ========== */
+@media screen and (max-width: 900px) and (max-height: 680px) and (orientation: portrait) {
+    :root { --cover-size: min(60vw, 33dvh); }
+
+    .player-center .cover-box { margin-bottom: 10px; }
+    .track-info { margin-bottom: 4px; }
+}
+
+/* ========== ТЕЛЕФОН В ГОРИЗОНТАЛЬНОМ ПОЛОЖЕНИИ ========== */
+@media screen and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+    :root {
+        --nav-h: 48px;
+        --cover-size: min(60dvh, 250px);
+        --drawer-w: min(60vw, 360px);
+    }
+
+    .player-center {
+        padding: calc(8px + var(--safe-top)) calc(16px + env(safe-area-inset-right, 0px)) calc(var(--nav-h) + var(--safe-bottom) + 8px) calc(16px + env(safe-area-inset-left, 0px));
+    }
+
+    .player-center .player-ui,
+    .player-center.horizontal-layout .player-ui {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        max-width: none;
+    }
+
+    .player-center .cover-box,
+    .player-center.horizontal-layout .cover-box {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .player-center .right-panel,
+    .player-center.horizontal-layout .right-panel {
+        width: min(440px, 56vw);
+        flex-shrink: 1;
+    }
+
+    #current-track-title,
+    .player-center.horizontal-layout #current-track-title { font-size: 18px; }
+
+    .artist-name-chip { font-size: 14px; padding: 3px 6px; }
+
+    .progress-bar-container { margin: 2px 0; }
+    #progress-slider { height: 28px; }
+    .playback-btns { margin-bottom: 32px; }
+
+    .mobile-nav-btn { flex-direction: row; gap: 8px; font-size: 12px; }
+    .mobile-nav-btn svg { width: 20px; height: 20px; }
+
+    .sidebar .logo { margin-bottom: 8px; }
+    .sidebar .logo-img { width: 36px; height: 36px; }
+    .sidebar .logo h3 { display: none; }
+    .sidebar .section-header { margin-bottom: 4px; }
+    .item, .album-item { min-height: 52px; }
+
+    .sidebar-footer-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sidebar-footer .btn-settings,
+    .sidebar:not(.collapsed) .sidebar-footer .btn-settings { grid-column: auto; height: 44px; }
+    .sidebar-footer .btn-outline,
+    .sidebar:not(.collapsed) .sidebar-footer .btn-outline { height: 44px; }
+    .sidebar-footer .btn-outline .btn-label { display: none; }
+    .sidebar-footer { padding-top: 8px; }
+
+    /* В ландшафте место дорого: пустой блок «Альбомы» скрываем */
+    .sidebar.no-albums #albums-header,
+    .sidebar.no-albums #albums-list { display: none; }
+
+    .track-cover-preview { width: 72px; height: 72px; }
+}
